@@ -1,0 +1,303 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base Styles */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-speed-darker text-speed-light font-sans antialiased;
+    background-image:
+      linear-gradient(180deg, rgba(10, 26, 20, 0.98) 0%, rgba(5, 18, 16, 1) 100%);
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-speed-dark;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-rush-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-rush-500;
+  }
+}
+
+/* Component Styles */
+@layer components {
+  /* Card styles */
+  .card {
+    @apply bg-emerald-950/80 backdrop-blur-sm border border-emerald-900 rounded-xl shadow-lg;
+  }
+
+  .card-header {
+    @apply px-6 py-4 border-b border-emerald-900;
+  }
+
+  .card-body {
+    @apply p-6;
+  }
+
+  /* Lane indicator styles */
+  .lane {
+    @apply relative h-12 rounded-lg transition-all duration-300;
+  }
+
+  .lane-safe {
+    @apply bg-rush-600/30 border-2 border-rush-500;
+  }
+
+  .lane-danger {
+    @apply bg-danger-600/30 border-2 border-danger-500;
+  }
+
+  .lane-current {
+    @apply ring-2 ring-rush-400 ring-offset-2 ring-offset-emerald-950;
+  }
+
+  /* Road pattern background */
+  .road-bg {
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 50px,
+        rgba(16, 185, 129, 0.1) 50px,
+        rgba(16, 185, 129, 0.1) 60px
+      );
+  }
+
+  /* Speed lines pattern */
+  .speed-lines {
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 20px,
+        rgba(16, 185, 129, 0.2) 20px,
+        rgba(16, 185, 129, 0.2) 24px
+      );
+    animation: dash 1s linear infinite;
+  }
+
+  /* Stat card */
+  .stat-card {
+    @apply card p-4 flex flex-col items-center justify-center text-center;
+    @apply hover:border-rush-500/50 transition-all duration-300;
+  }
+
+  .stat-value {
+    @apply text-3xl font-bold text-rush-400;
+  }
+
+  .stat-label {
+    @apply text-sm text-emerald-400/70 mt-1;
+  }
+
+  /* Button styles */
+  .btn {
+    @apply px-4 py-2 rounded-lg font-semibold transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-emerald-950;
+  }
+
+  .btn-primary {
+    @apply btn bg-rush-500 text-emerald-950 hover:bg-rush-400;
+    @apply focus:ring-rush-500;
+  }
+
+  .btn-secondary {
+    @apply btn bg-emerald-800 text-emerald-100 hover:bg-emerald-700;
+    @apply focus:ring-emerald-500;
+  }
+
+  .btn-success {
+    @apply btn bg-rush-600 text-white hover:bg-rush-500;
+    @apply focus:ring-rush-500;
+  }
+
+  /* Live indicator */
+  .live-indicator {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full;
+    @apply bg-rush-500/20 border border-rush-500/50 text-rush-400;
+  }
+
+  .live-dot {
+    @apply w-2 h-2 rounded-full bg-rush-400;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  /* History item */
+  .history-item {
+    @apply flex items-center justify-between p-3 rounded-lg;
+    @apply bg-emerald-900/50 border border-emerald-800/50;
+    @apply hover:bg-emerald-900 transition-colors duration-200;
+  }
+
+  /* Lane progress bar */
+  .lane-progress {
+    @apply h-8 rounded-lg overflow-hidden bg-emerald-900 relative;
+  }
+
+  .lane-progress-fill {
+    @apply h-full transition-all duration-500 ease-out;
+    @apply bg-gradient-to-r from-rush-600 to-rush-400;
+  }
+
+  .lane-progress-label {
+    @apply absolute inset-0 flex items-center justify-center;
+    @apply text-sm font-semibold text-white drop-shadow-lg;
+  }
+
+  /* Speed icon animation */
+  .speed-icon {
+    @apply text-rush-400 transform transition-transform duration-300;
+  }
+
+  .speed-icon:hover {
+    @apply scale-110;
+    animation: speedRush 0.3s ease-out;
+  }
+
+  /* Crossing result badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-crossed {
+    @apply badge bg-rush-500/20 text-rush-400 border border-rush-500/30;
+  }
+
+  .badge-hit {
+    @apply badge bg-danger-500/20 text-danger-400 border border-danger-500/30;
+  }
+
+  .badge-lane {
+    @apply badge bg-rush-500/20 text-rush-400 border border-rush-500/30;
+  }
+
+  /* Table styles */
+  .table-container {
+    @apply overflow-x-auto rounded-lg border border-emerald-900;
+  }
+
+  .table {
+    @apply w-full text-sm text-left;
+  }
+
+  .table thead {
+    @apply bg-emerald-900/80 text-emerald-300 uppercase text-xs;
+  }
+
+  .table th {
+    @apply px-4 py-3 font-semibold;
+  }
+
+  .table td {
+    @apply px-4 py-3 border-b border-emerald-900/50;
+  }
+
+  .table tbody tr {
+    @apply hover:bg-emerald-900/30 transition-colors;
+  }
+}
+
+/* Utility Styles */
+@layer utilities {
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-rush-400 via-emerald-400 to-rush-400;
+  }
+
+  .text-gradient-speed {
+    @apply bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-rush-400 to-danger-400;
+  }
+
+  /* Glow effects */
+  .glow-rush {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+  }
+
+  .glow-success {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+  }
+
+  .glow-danger {
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+  }
+
+  /* Hide scrollbar utility */
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Keyframe animations */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes speedRush {
+  0% {
+    transform: translateX(-10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes dash {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 50px 0;
+  }
+}
+
+/* Recharts customization */
+.recharts-cartesian-axis-tick-value {
+  @apply fill-emerald-400 text-xs;
+}
+
+.recharts-legend-item-text {
+  @apply text-emerald-300 !important;
+}
+
+.recharts-tooltip-wrapper {
+  @apply outline-none;
+}
+
+.recharts-default-tooltip {
+  @apply bg-emerald-900 border-emerald-800 rounded-lg shadow-xl !important;
+}
