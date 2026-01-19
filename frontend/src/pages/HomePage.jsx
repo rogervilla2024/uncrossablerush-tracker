@@ -152,6 +152,27 @@ function HomePage() {
         </div>
       </section>
 
+      {/* About Game Section */}
+      <section className="mb-8">
+        <div className="card p-6">
+          <h2 className="text-xl font-semibold text-emerald-100 mb-4 flex items-center gap-2">
+            <Zap className="w-5 h-5 text-rush-400" />
+            What is Uncrossable Rush?
+          </h2>
+          <div className="space-y-4 text-sm text-emerald-300">
+            <p>Uncrossable Rush is Evoplay's adrenaline-fueled take on the road crossing instant win genre, released in 2023 as a faster, more intense sibling to their popular Chicken Road game. While both games share the fundamental mechanic of crossing traffic lanes for multipliers, Uncrossable Rush cranks up the speed and tension for players who crave quick-fire action.</p>
+            <p>The gameplay is deceptively simple: cross lanes of speeding traffic to increase your multiplier, cashing out before getting hit. Each successful crossing adds to your potential payout, but the vehicles move faster and gaps are tighter than in casual alternatives. The "uncrossable" name is both a challenge and a warning - these lanes are designed to test your nerve.</p>
+            <p>Evoplay designed Uncrossable Rush with a 96% RTP and multipliers reaching 5,000x for those who can navigate the furthest lanes. The neon-lit, high-speed aesthetic creates an atmosphere of urgency that matches the gameplay pace. Unlike traditional crash games where you watch a line rise, here you actively choose when to cross or cash out after each lane.</p>
+            <p>The speed may make it feel skill-based, but outcomes are determined by random number generation just like all casino games. Quick reflexes can't overcome mathematics - the house edge applies to every crossing. The lane success rates shown are historical statistics, not predictors of future results. Always play within your budget.</p>
+          </div>
+          <div className="mt-4 pt-4 border-t border-emerald-800/50 flex flex-wrap gap-2">
+            <span className="px-3 py-1 bg-emerald-900/50 rounded-full text-xs text-emerald-400">RTP: 96%</span>
+            <span className="px-3 py-1 bg-emerald-900/50 rounded-full text-xs text-emerald-400">Provider: Evoplay</span>
+            <span className="px-3 py-1 bg-emerald-900/50 rounded-full text-xs text-emerald-400">Max: 5,000x</span>
+          </div>
+        </div>
+      </section>
+
       {/* Quick Stats */}
       <section className="mb-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
